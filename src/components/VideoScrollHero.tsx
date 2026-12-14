@@ -5,10 +5,9 @@ import { getHeroFrameImages, HERO_FRAME_COUNT } from './heroFrames';
 
 interface VideoScrollHeroProps {
   onNavigatePage: (page: string) => void;
-  onOpenFlyerModal: () => void;
 }
 
-export function VideoScrollHero({ onNavigatePage, onOpenFlyerModal }: VideoScrollHeroProps) {
+export function VideoScrollHero({ onNavigatePage }: VideoScrollHeroProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const frameRef = useRef(0);
   const targetRef = useRef(0);
@@ -157,7 +156,6 @@ export function VideoScrollHero({ onNavigatePage, onOpenFlyerModal }: VideoScrol
       <div className="motion-hero__loading" aria-hidden="true" style={{ opacity: ready ? 0 : 1 }}>
         <span>Preparing the drive</span><i><b ref={loadingBarRef} style={{ width: '0%' }} /></i>
       </div>
-      <div className="motion-hero__topline"><span className="motion-hero__brand"><b>J</b> JACKDAN <small>AUTO · IMPORT · EXPORT</small></span><button onClick={onOpenFlyerModal} type="button">Our company <ArrowUpRight size={15} /></button></div>
       <div className="motion-hero__copy">
         <span className="motion-hero__eyebrow"><i /> A better way to bring it home</span>
         <h1>Good cars.<br /><em>Clear journeys.</em></h1>

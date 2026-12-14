@@ -1,4 +1,4 @@
-.home-snap-enabled { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+.home-snap-enabled { scroll-snap-type: y proximity; scroll-behavior: smooth; }
 .home-snap-animating { scroll-snap-type: none !important; scroll-behavior: auto !important; }
 .homepage-redesign {
   --paper: #f2f0e9;
@@ -511,6 +511,70 @@
   .home-site-shell > footer .space-y-4 > :not(:first-child) { margin-top: 4px; }
   .home-site-shell > footer > div > div:last-child { flex-direction: row; flex-wrap: wrap; gap: 8px; }
 }
+
+/* Refined hero: the primary navigation already carries the brand, so the
+   hero keeps one clear reading surface instead of duplicating header chrome. */
+.motion-hero__topline { display: none; }
+.motion-hero__copy {
+  bottom: 10%;
+  width: min(570px, 82vw);
+  border-left-width: 3px;
+  box-shadow: 0 28px 80px rgba(10, 17, 16, .24);
+}
+.motion-hero__copy h1 {
+  max-width: 520px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(52px, 5.7vw, 82px);
+  line-height: .88;
+  letter-spacing: -.055em;
+}
+.motion-hero__actions button,
+.motion-hero__actions a {
+  min-height: 46px;
+}
+.motion-hero__trust {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 760px) {
+  .motion-hero__copy {
+    left: 16px;
+    right: 16px;
+    bottom: 24px;
+    width: auto;
+    padding: 18px;
+  }
+  .motion-hero__copy h1 {
+    margin: 13px 0 9px;
+    font-size: clamp(43px, 13vw, 56px);
+    line-height: .9;
+  }
+  .motion-hero__copy > p {
+    max-width: 295px;
+    line-height: 1.55;
+  }
+  .motion-hero__actions {
+    gap: 8px;
+    margin-top: 17px;
+  }
+  .motion-hero__actions button,
+  .motion-hero__actions a {
+    min-height: 44px;
+  }
+  .motion-hero__trust {
+    gap: 8px 12px;
+    margin-top: 14px;
+  }
+  .motion-hero__caption,
+  .motion-hero__scroll {
+    display: none;
+  }
+  .home-site-shell .fixed.bottom-6.right-6 {
+    display: none;
+  }
+}
+
 .homepage-redesign footer {
   position: relative !important;
   z-index: 5 !important;
