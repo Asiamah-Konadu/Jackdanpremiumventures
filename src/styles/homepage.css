@@ -14,7 +14,6 @@
   color: var(--ink);
   font-family: var(--font-sans, Inter, sans-serif);
 }
-.homepage-redesign > .homepage-webgl { z-index: 0; opacity: 1; }
 .homepage-redesign > .motion-hero { z-index: 2; scroll-snap-align: start; scroll-snap-stop: always; }
 .homepage-redesign > section.home-scene { scroll-snap-align: start; scroll-snap-stop: always; }
 .homepage-redesign > section.home-scene { position: relative; z-index: 1; width: 100%; max-width: none; margin: 0; padding: clamp(78px, 11vw, 156px) 0; border: 0; background: transparent; overflow: visible; scroll-margin-top: 85px; }
@@ -123,15 +122,10 @@
 .homepage-redesign .home-scene>.home-shell,.homepage-redesign .home-scene>.home-shell.home-split { transition:opacity .08s linear,transform .08s linear; will-change:transform,opacity; }
 .homepage-redesign .home-scene--proof>.home-proof { position:relative; z-index:2; }
 
-.motion-hero { position:relative; height:100svh; min-height:620px; overflow:hidden; color:#fff; background:#24302e; }
-.motion-hero__canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.motion-hero::after { content:""; position:absolute; inset:0; pointer-events:none; background:transparent; }
-.motion-hero__topline,.motion-hero__copy,.motion-hero__caption,.motion-hero__scroll,.motion-hero__progress,.motion-hero__loading { position:absolute; z-index:2; }
-.motion-hero__topline { text-shadow:0 1px 10px rgba(0,0,0,.4); inset:30px 5vw auto; display:flex; align-items:center; justify-content:space-between; }
-.motion-hero__brand { display:flex; align-items:center; gap:10px; font-size:12px; font-weight:850; letter-spacing:.14em; }
-.motion-hero__brand>b { display:grid; width:36px; height:36px; place-items:center; background:var(--accent); color:white; font:500 20px var(--font-heading,Georgia,serif); }
-.motion-hero__brand small { margin-left:7px; padding-left:14px; border-left:1px solid rgba(255,255,255,.6); font-size:8px; font-weight:500; letter-spacing:.12em; }
-.motion-hero__topline button { display:flex; align-items:center; gap:8px; padding:10px 13px; border:1px solid rgba(255,255,255,.65); background:rgba(20,27,26,.15); color:white; font-size:10px; cursor:pointer; }
+.motion-hero { position:relative; height:100svh; min-height:620px; overflow:hidden; isolation:isolate; color:#fff; background:#24302e; }
+.motion-hero__image { position:absolute; inset:0; z-index:-1; width:100%; height:100%; object-fit:cover; }
+.motion-hero::after { content:""; position:absolute; inset:0; z-index:0; pointer-events:none; background:linear-gradient(90deg,rgba(7,11,10,.18),transparent 72%),linear-gradient(0deg,rgba(7,11,10,.3),transparent 44%); }
+.motion-hero__copy { position:absolute; z-index:2; }
 .motion-hero__copy { left:max(6vw,calc((100vw - 1280px)/2)); bottom:12%; width:min(610px,86vw); padding:clamp(20px,3vw,34px); border-left:4px solid var(--accent); background:#f2f0e9; color:var(--ink); box-shadow:0 22px 70px rgba(10,17,16,.16); }
 .motion-hero__eyebrow { display:flex; align-items:center; gap:9px; color:var(--muted); font-size:10px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
 .motion-hero__eyebrow i { width:8px; height:8px; border-radius:50%; background:#f06b4c; box-shadow:0 0 0 5px rgba(240,107,76,.2); }
@@ -144,16 +138,8 @@
 .motion-hero__trust { display:flex; flex-wrap:wrap; gap:12px 20px; margin-top:22px; color:var(--muted); font-size:9px; letter-spacing:.03em; }
 .motion-hero__trust span { display:flex; align-items:center; gap:6px; }
 .motion-hero__trust svg { color:var(--accent); }
-.motion-hero__caption { right:5vw; bottom:25px; display:flex; gap:20px; color:rgba(255,255,255,.8); font-size:8px; letter-spacing:.15em; }
-.motion-hero__scroll { right:5vw; bottom:16%; display:grid; justify-items:center; gap:9px; color:white; font-size:8px; letter-spacing:.12em; writing-mode:vertical-rl; }
-.motion-hero__progress { inset:0 0 auto; height:3px; background:rgba(255,255,255,.2); }
-.motion-hero__progress i { display:block; width:100%; height:100%; background:var(--accent); transform-origin:left; }
-.motion-hero__loading { pointer-events:none; inset:auto 5vw 60px auto; display:flex; align-items:center; gap:10px; color:white; font-size:9px; transition:opacity .4s; }
-.motion-hero__loading>i { width:90px; height:2px; background:rgba(255,255,255,.35); }
-.motion-hero__loading b { display:block; height:100%; background:#ffc1a8; transition:width .2s; }
 @media(max-width:1000px) { .homepage-redesign .home-split { width:min(74vw,850px); } }
 @media(max-width:760px) {
-  .homepage-redesign>.homepage-webgl { opacity:.82; }
   .homepage-redesign>section.home-scene { padding:70px 0; }
   .homepage-redesign>section.home-scene::before { top:25px; left:5%; font-size:8px; }
   .homepage-redesign .home-shell,.homepage-redesign .home-split,.homepage-redesign .home-split--left,.homepage-redesign .home-split--right { width:90%; margin-inline:auto; }
@@ -176,14 +162,9 @@
   .homepage-redesign .home-calculator__controls { border-right:0; border-bottom:1px solid var(--line); }
   .homepage-redesign .home-venture-card { min-height:220px; }
   .motion-hero { min-height:680px; }
-  .motion-hero__topline { inset:18px 5vw auto; }
-  .motion-hero__brand small { display:none; }
   .motion-hero__copy { left:5vw; bottom:max(5%,20px); width:min(540px,90vw); padding:clamp(16px,4vw,24px); background:#f2f0e9; }
   .motion-hero__copy h1 { margin:12px 0 8px; font-size:clamp(38px,10vw,64px); line-height:.92; }
   .motion-hero__copy>p { max-width:340px; font-size:12px; }
-  .motion-hero__scroll { right:5vw; bottom:6%; writing-mode:horizontal-tb; }
-  .motion-hero__caption { bottom:18px; left:5vw; right:auto; gap:10px; font-size:7px; }
-  .motion-hero__loading { bottom:55px; }
 }
 @media(prefers-reduced-motion:reduce) { .homepage-redesign *, .homepage-redesign *::before,.homepage-redesign *::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
 
@@ -512,9 +493,7 @@
   .home-site-shell > footer > div > div:last-child { flex-direction: row; flex-wrap: wrap; gap: 8px; }
 }
 
-/* Refined hero: the primary navigation already carries the brand, so the
-   hero keeps one clear reading surface instead of duplicating header chrome. */
-.motion-hero__topline { display: none; }
+/* The still-image hero keeps one clear reading surface below the main nav. */
 .motion-hero__copy {
   bottom: 10%;
   width: min(570px, 82vw);
@@ -565,10 +544,6 @@
   .motion-hero__trust {
     gap: 8px 12px;
     margin-top: 14px;
-  }
-  .motion-hero__caption,
-  .motion-hero__scroll {
-    display: none;
   }
   .home-site-shell .fixed.bottom-6.right-6 {
     display: none;

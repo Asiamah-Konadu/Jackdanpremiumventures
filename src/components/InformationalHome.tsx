@@ -7,7 +7,6 @@ import {
   Truck, Wrench, X,
 } from 'lucide-react';
 import { CONTACT_INFO, EXCHANGE_RATES, SPARE_PARTS, VEHICLES } from '../data/inventory';
-import { HomepageFrameWebGL } from './HomepageFrameWebGL';
 import { VideoScrollHero } from './VideoScrollHero';
 
 interface InformationalHomeProps {
@@ -142,7 +141,6 @@ export const InformationalHome: React.FC<InformationalHomeProps> = ({ onNavigate
 
   return (
     <div ref={homeRef} className="home-editorial homepage-redesign text-white selection:bg-gold-500 selection:text-dark-950">
-      <HomepageFrameWebGL />
       <VideoScrollHero onNavigatePage={onNavigatePage} />
 
       <section className="home-scene home-scene--proof" aria-label="Jackdan service standards">

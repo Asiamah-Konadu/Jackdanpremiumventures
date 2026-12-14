@@ -114,28 +114,13 @@
 }
 @media(prefers-reduced-motion:reduce) { .auto-journey__story,.auto-journey__progress span,.auto-journey__cta,.auto-journey__visual,.auto-journey__camry,.auto-journey__parts,.auto-journey__shipping,.auto-journey__part-card,.auto-journey__part-photo img { transition:none; } }
 
-/* ─── Video Scroll Hero ────────────────────────────────────────── */
-/* Ensure the App root never clips the sticky hero */
+/* Keep the homepage hero within the viewport without horizontal overflow. */
 #root > div { overflow-x: clip; }
-
-/* Canvas letter-boxing stays sharp at all DPRs */
-#hero canvas { image-rendering: auto; }
-
-/* Smooth scroll progress bar transition — no layout shift */
-#hero [style*="transformOrigin: left"] { will-change: width; }
-
-/* Reduced-motion: freeze on first frame, skip transitions */
-@media (prefers-reduced-motion: reduce) {
-  #hero canvas { transition: none !important; }
-  #hero .transition-all,
-  #hero .transition-opacity { transition: none !important; }
-}
 
 /* Continue the scrollytelling language through the full homepage. */
 .home-editorial { position:relative; isolation:isolate; counter-reset: home-chapter; background:#080c14; }
 .home-editorial > section { position:relative; z-index:1; }
 .home-editorial > #hero { z-index:1; }
-.homepage-webgl { position:fixed; inset:0; z-index:-1; width:100%; height:100%; pointer-events:none; opacity:.98; }
 .home-editorial > section:not(:first-child) { position:relative; scroll-margin-top:100px; }
 .home-editorial > section:not(:first-child)::before { counter-increment:home-chapter; content:"0" counter(home-chapter) " / JACKDAN JOURNAL"; position:absolute; top:-34px; left:0; color:#bba36c; font-size:8px; font-weight:750; letter-spacing:.2em; }
 .home-editorial > section:not(:first-child) h2 { font-size:clamp(28px,3.35vw,46px); line-height:1.06; letter-spacing:-.045em; }
@@ -209,12 +194,10 @@
   }
 }
 @media (max-width: 760px) {
-  .homepage-webgl { opacity: .72; }
   .home-editorial > section:not(#hero) > div { position: relative; z-index: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-editorial > section:not(#hero) > div { transition: none !important; }
-  .homepage-webgl { animation: none !important; }
 }
 
 @theme {

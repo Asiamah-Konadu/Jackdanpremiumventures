@@ -1,19 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React, { lazy, Suspense, useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { InformationalHome } from './components/InformationalHome';
 import { VehicleInventory } from './components/VehicleInventory';
 import { SparePartsCatalog } from './components/SparePartsCatalog';
 import { ImportCalculator } from './components/ImportCalculator';
 import { ShipmentTracker } from './components/ShipmentTracker';
-import { SisterVentures } from './components/SisterVentures';
-import { TwumaascoLogistics } from './components/TwumaascoLogistics';
-import { JackdanTravelTour } from './components/JackdanTravelTour';
 import { ContactSection } from './components/ContactSection';
 import { AdminPortal } from './components/AdminPortal';
 import { Footer } from './components/Footer';
 import { CONTACT_INFO } from './data/inventory';
 import { initFirestoreSync, getStoredContactInfo } from './data/store';
 import { MessageSquare, ArrowLeft, Car, Wrench, Calculator, Compass, Search, Phone, Ship, Plane, Building2 } from 'lucide-react';
+
+const SisterVentures = lazy(() => import('./components/SisterVentures'));
+const TwumaascoLogistics = lazy(() => import('./components/TwumaascoLogistics'));
+const JackdanTravelTour = lazy(() => import('./components/JackdanTravelTour'));
 
 const getInitialPageFromUrl = (): string => {
   try {
@@ -254,17 +255,19 @@ export function App() {
               />
             )}
 
-            {currentPage === 'ventures' && (
-              <SisterVentures onNavigate={handleNavigate} />
-            )}
+            <Suspense fallback={<p className="px-4 text-sm text-dark-300" role="status">Loading this division…</p>}>
+              {currentPage === 'ventures' && (
+                <SisterVentures onNavigate={handleNavigate} />
+              )}
 
-            {currentPage === 'twumaasco-logistics' && (
-              <TwumaascoLogistics />
-            )}
+              {currentPage === 'twumaasco-logistics' && (
+                <TwumaascoLogistics />
+              )}
 
-            {currentPage === 'travel-tour' && (
-              <JackdanTravelTour />
-            )}
+              {currentPage === 'travel-tour' && (
+                <JackdanTravelTour />
+              )}
+            </Suspense>
 
             {currentPage === 'contact' && (
               <ContactSection />
